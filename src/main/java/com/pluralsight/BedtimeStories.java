@@ -6,53 +6,56 @@ import java.util.Scanner;
 
 public class BedtimeStories {
     static Scanner scanner = new Scanner(System.in);
+    static String path;
     
     public static void main(String[] args) {
 
-        showStories();
+        try{
+            showStories();
+        } catch (IllegalArgumentException e) {
+            System.out.println("Please select a number from 1 - 3");
+        }
     }
     public static void showStories() {
-        try {
-            System.out.println("test");
-            System.out.println(""" 
-                    What book would you like to read?
-                    1.) Goldilocks
-                    2.) Hansel and Gretel
-                    3.) Mary had a little lamb
-                    use number key to make a selection
-                    """);
-            FileReader fileReader;
-            BufferedReader bufReader;
-            int answer = Integer.parseInt(scanner.nextLine());
-            int counter = 1;
-            if(answer == 1) {
-                fileReader = new FileReader("src/main/java/com/pluralsight/DataFiles/goldilocks.txt");
-                bufReader = new BufferedReader(fileReader);
-                String input;
-                while ((input = bufReader.readLine()) != null) {
-                    System.out.println(counter + ". " + input);
-                    counter++;
-                }
-            } else if (answer == 2) {
-                fileReader = new FileReader("src/main/java/com/pluralsight/DataFiles/hansel_and_gretel.txt");
-                bufReader = new BufferedReader(fileReader);
-                String input;
-                while ((input = bufReader.readLine()) != null) {
-                    System.out.println(counter + ". " + input);
-                    counter++;
-                }
-            } else if (answer == 3) {
-                fileReader = new FileReader("src/main/java/com/pluralsight/DataFiles/mary_had_a_little_lamb.txt");
-                bufReader = new BufferedReader(fileReader);
-                String input;
-                while ((input = bufReader.readLine()) != null) {
-                    System.out.println(counter + ". " + input);
-                    counter++;
-                }
-            }
+        System.out.println(""" 
+            What book would you like to read?
+            1.) Goldilocks
+            2.) Hansel and Gretel
+            3.) Mary had a little lamb
+            use number key to make a selection
+            """);
 
+        int answer = Integer.parseInt(scanner.nextLine());
+        switch(answer) {
+            case 1:
+                read("src/main/java/com/pluralsight/DataFiles/goldilocks.txt");
+                break;
+            case 2:
+                read("hansel_and_gretel.txt");
+                break;
+            case 3:
+                read("src/main/java/com/pluralsight/DataFiles/mary_had_a_little_lamb.txt");
+                break;
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
+    public static void read(String selection) {
+        try {
+            FileReader fileReader = new FileReader(selection);
+            BufferedReader bufReader = new BufferedReader(fileReader);
+            String input;
+            int counter = 1;
+            while((input = bufReader.readLine()) != null) {
+                System.out.println(counter + ". " + input);
+                counter++;
+            }
+            bufReader.close();
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException(e);
         } catch (Exception e) {
-//            throw new RuntimeException(e);
+            throw new RuntimeException(e);
         }
     }
 }
